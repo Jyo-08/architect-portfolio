@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUp, ArrowUpRight, MapPin, Mail, Phone, ShieldCheck, Building } from 'lucide-react';
+import { BranchOfficeAddress } from './BranchOfficeAddress';
 
 interface FooterProps {
   onOpenInquiry: () => void;
@@ -76,7 +77,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenInquiry }) => {
             <span className="text-xs font-mono text-[#D9383A] tracking-widest uppercase block font-semibold">
               SRI JANAKI &amp; ASSOCIATES
             </span>
-            <div className="space-y-2 text-xs text-[#F2F2F0]">
+            <div className="space-y-2.5 text-xs text-[#F2F2F0]">
               <div className="flex items-start gap-2">
                 <Building className="w-3.5 h-3.5 text-[#D9383A] shrink-0 mt-0.5" />
                 <span>
@@ -84,6 +85,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenInquiry }) => {
                   No. 81 B, Rajaji Street, Chengalpattu - 603001, Tamil Nadu
                 </span>
               </div>
+              <BranchOfficeAddress />
               <div className="flex items-start gap-2 pt-1">
                 <MapPin className="w-3.5 h-3.5 text-[#D9383A] shrink-0 mt-0.5" />
                 <div>

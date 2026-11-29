@@ -7,7 +7,7 @@ export const expertiseData: ExpertiseItem[] = [
     category: 'City Planning',
     iconName: 'Map',
     description: 'Statutory city master plans, GIS spatial zoning, land-use allocation, and DCPR frameworks under AMRUT 2.0 and port authorities.',
-    keyTopics: ['GIS Base Maps', 'Zoning Regulations', 'AMRUT 2.0 Sub-Scheme', 'DCPR Preparations', 'AI IN PLANNING'],
+    keyTopics: ['GIS Base Maps', 'Zoning Regulations', 'AMRUT 2.0 Sub-Scheme', 'DCPR Preparations'],
     image: '/assets/portfolio/projects/IITPalakad_plan.jpeg',
     imageAlt: 'Statutory city master planning layout and zoning framework'
   },
@@ -18,7 +18,8 @@ export const expertiseData: ExpertiseItem[] = [
     iconName: 'Building2',
     description: 'Spatial structuring of urban quarters, streetscape guidelines, and pedestrian connectivity frameworks.',
     keyTopics: ['Spatial Hierarchy', 'Public Realm Structuring', 'Urban Fabric Studies', 'Transit Corridor Design'],
-    image: null
+    image: '/assets/portfolio/college/field_visit.jpeg',
+    imageAlt: 'Aerial urban grain view showing traditional street corridors and civic water edge'
   },
   {
     number: '03',
@@ -26,8 +27,9 @@ export const expertiseData: ExpertiseItem[] = [
     category: 'City Planning',
     iconName: 'Layers',
     description: 'Multi-layered thematic spatial analysis, cadastral geo-referencing, and statutory data integration.',
-    keyTopics: ['Spatial Analysis', 'Thematic Mapping', 'Cadastral Georeferencing', 'Data-Driven Planning', 'AI IN PLANNING'],
-    image: null
+    keyTopics: ['Spatial Analysis', 'Thematic Mapping', 'Cadastral Georeferencing', 'Data-Driven Planning'],
+    image: '/assets/portfolio/projects/chengalpattu_aerial.jpeg',
+    imageAlt: 'Georeferenced satellite spatial analysis showing urban land-use parcels and transit infrastructure in Chengalpattu'
   },
   {
     number: '04',
@@ -95,7 +97,7 @@ export const expertiseData: ExpertiseItem[] = [
     category: 'Academic & Research',
     iconName: 'GraduationCap',
     description: 'Institutional leadership, COA accreditation governance, architecture curriculum structuring, and thesis mentorship.',
-    keyTopics: ['Research Methodologies', 'Council Compliances', 'Thesis Mentorship', 'Curriculum Formulation', 'AI IN PLANNING'],
+    keyTopics: ['Research Methodologies', 'Council Compliances', 'Thesis Mentorship', 'Curriculum Formulation'],
     image: '/assets/portfolio/college/prof_talk.jpeg',
     imageAlt: 'Department leadership and architectural lecture address'
   }

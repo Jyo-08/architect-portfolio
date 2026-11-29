@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, Mail, Send, Check, Copy } from 'lucide-react';
+import { InquiryNatureField } from './InquiryNatureField';
+import { resolveInquiryNature } from '../data/inquiryOptions';
 
 interface InquiryModalProps {
   isOpen: boolean;
@@ -12,6 +14,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({ isOpen, onClose }) =
     email: '',
     organization: '',
     inquiryType: 'City Planning / Master Plan',
+    customInquiryType: '',
     message: ''
   });
   const [submitted, setSubmitted] = useState(false);
@@ -45,13 +48,14 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({ isOpen, onClose }) =
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
+
+    const resolvedNature = resolveInquiryNature(formData.inquiryType, formData.customInquiryType);
     // Construct mailto link
-    const subject = encodeURIComponent(`[Portfolio Inquiry] ${formData.inquiryType} - ${formData.name}`);
+    const subject = encodeURIComponent(`[Portfolio Inquiry] ${resolvedNature} - ${formData.name}`);
     const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\nOrganization: ${formData.organization}\nInquiry Type: ${formData.inquiryType}\n\nProject Scope / Message:\n${formData.message}`
+      `Name: ${formData.name}\nEmail: ${formData.email}\nOrganization: ${formData.organization}\nInquiry Type: ${resolvedNature}\n\nProject Scope / Message:\n${formData.message}`
     );
-    
+
     // Trigger user's email client
     window.location.href = `mailto:jesnenmeli@gmail.com?subject=${subject}&body=${body}`;
     setSubmitted(true);
@@ -173,23 +177,14 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({ isOpen, onClose }) =
                 />
               </div>
 
-              <div>
-                <label className="block text-[11px] font-mono uppercase tracking-wider text-[#A5A7AA] mb-1.5 font-medium">
-                  Inquiry Nature
-                </label>
-                <select
-                  value={formData.inquiryType}
-                  onChange={(e) => setFormData({ ...formData, inquiryType: e.target.value })}
-                  className="w-full px-3.5 py-2.5 bg-[#111214] border border-[#2A2D31] text-sm text-[#F2F2F0] focus:outline-none focus:border-[#D9383A]"
-                >
-                  <option value="City Planning / Master Plan">Statutory City Planning / GIS</option>
-                  <option value="Architectural Design Project">Architectural Practice &amp; Design</option>
-                  <option value="Arbitration & Legal Practice">Arbitration &amp; Legal Advisory</option>
-                  <option value="Academic Advisory & Lecture">Academic Leadership &amp; Lecture</option>
-                  <option value="Property Valuation">Immovable Property Valuation</option>
-                  <option value="General Professional Inquiry">General Professional Inquiry</option>
-                </select>
-              </div>
+              <InquiryNatureField
+                inquiryType={formData.inquiryType}
+                customInquiryType={formData.customInquiryType}
+                onInquiryTypeChange={(value) => setFormData({ ...formData, inquiryType: value })}
+                onCustomInquiryTypeChange={(value) => setFormData({ ...formData, customInquiryType: value })}
+                labelClassName="block text-[11px] font-mono uppercase tracking-wider text-[#A5A7AA] mb-1.5 font-medium"
+                inputClassName="w-full px-3.5 py-2.5 bg-[#111214] border border-[#2A2D31] text-sm text-[#F2F2F0] focus:outline-none focus:border-[#D9383A]"
+              />
             </div>
 
             <div>

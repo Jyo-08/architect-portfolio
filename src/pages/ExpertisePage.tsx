@@ -36,6 +36,7 @@ const getImageCropClass = (imageSrc: string | null | undefined): string => {
   if (imageSrc.includes('IITPalakad_plan.jpeg')) return 'object-cover object-[center_85%] scale-130';
   if (imageSrc.includes('site1.jpeg') || imageSrc.includes('site2.jpeg')) return 'object-cover object-[center_15%] scale-135';
   if (imageSrc.includes('design.jpeg')) return 'object-cover object-[center_40%] scale-125';
+  if (imageSrc.includes('chengalpattu_aerial.jpeg')) return 'object-cover object-[center_48%]';
   return 'object-cover object-center';
 };
 
@@ -83,7 +84,7 @@ export const ExpertisePage: React.FC = () => {
                 transition={{ duration: 0.6, delay: 0.3 }}
                 className="mt-6 text-base sm:text-lg lg:text-xl text-[#A5A7AA] max-w-2xl font-normal"
               >
-                Documented specializations spanning statutory master planning, private practice, AI technology, and architectural studio pedagogy.
+                Documented specializations spanning statutory master planning, private practice, AI in architecture, and architectural studio pedagogy.
               </motion.p>
             </div>
 

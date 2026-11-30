@@ -14,6 +14,7 @@ import { CredentialsPage } from './pages/CredentialsPage';
 import { GalleryPage } from './pages/GalleryPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { ContactPage } from './pages/ContactPage';
+import { OtherLinksPage } from './pages/OtherLinksPage';
 
 function AnimatedRoutes({ onOpenInquiry }: { onOpenInquiry: () => void }) {
   const location = useLocation();
@@ -28,6 +29,8 @@ function AnimatedRoutes({ onOpenInquiry }: { onOpenInquiry: () => void }) {
         <Route path="/credentials" element={<CredentialsPage />} />
         <Route path="/gallery" element={<GalleryPage />} />
         <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/links" element={<OtherLinksPage />} />
+        <Route path="/other-links" element={<OtherLinksPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="*" element={<HomePage onOpenInquiry={onOpenInquiry} />} />
       </Routes>

@@ -139,6 +139,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenInquiry }) => {
                 </Link>
               </li>
               <li>
+                <Link to="/links" className="hover:text-[#D9383A] transition-colors">
+                  LINKS &amp; PORTALS
+                </Link>
+              </li>
+              <li>
                 <Link to="/contact" className="hover:text-[#D9383A] transition-colors">
                   CONTACT &amp; ENQUIRY
                 </Link>

@@ -51,6 +51,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenInquiry }) => {
     { label: 'CREDENTIALS', href: '/credentials' },
     { label: 'GALLERY', href: '/gallery' },
     { label: 'PROFILE', href: '/profile' },
+    { label: 'LINKS', href: '/links' },
     { label: 'CONTACT', href: '/contact' },
   ];
 
@@ -86,14 +87,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenInquiry }) => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-4 lg:space-x-6 xl:space-x-8">
+          <nav className="hidden md:flex items-center space-x-2.5 lg:space-x-5 xl:space-x-7">
             {navLinks.map((link) => {
               const isActive = location.pathname === link.href;
               return (
                 <Link
                   key={link.href}
                   to={link.href}
-                  className={`text-xs font-mono tracking-[0.14em] xl:tracking-[0.2em] uppercase transition-all relative py-1.5 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D9383A] whitespace-nowrap ${
+                  className={`text-[11px] lg:text-xs font-mono tracking-[0.08em] lg:tracking-[0.14em] xl:tracking-[0.2em] uppercase transition-all relative py-1.5 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D9383A] whitespace-nowrap ${
                     isActive
                       ? 'text-[#F2F2F0] font-semibold'
                       : 'text-[#A5A7AA] hover:text-[#F2F2F0]'

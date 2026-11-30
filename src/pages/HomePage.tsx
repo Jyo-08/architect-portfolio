@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { PageTransition } from '../components/PageTransition';
 import { AiText } from '../components/AiText';
 import { ContinuousImageMarquee } from '../components/ContinuousImageMarquee';
+import { OtherLinksSection } from '../components/OtherLinksSection';
 import {
   Compass,
   MapPin,
@@ -15,7 +16,8 @@ import {
   Building2,
   Image,
   Cpu,
-  Sparkles
+  Sparkles,
+  ExternalLink
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
@@ -68,6 +70,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenInquiry }) => {
       path: '/profile',
       icon: Building2,
       badge: 'Editorial Portrait'
+    },
+    {
+      title: 'Links',
+      subtitle: 'CMDA, DTCP, MoHUA, TN Urban Tree, Land Records & Tenders',
+      path: '/links',
+      icon: ExternalLink,
+      badge: '8 Statutory Portals'
     }
   ];
 
@@ -484,6 +493,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenInquiry }) => {
           </div>
         </div>
       </section>
+
+      {/* OTHER LINKS — OFFICIAL PLANNING & GOVERNMENT PORTALS */}
+      <OtherLinksSection />
 
       {/* EXACT CALL TO ACTION "Let's create your dreams to reality" */}
       <section className="relative py-20 bg-[#17191C] border-t border-[#2A2D31]">
